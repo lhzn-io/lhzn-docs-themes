@@ -4,6 +4,11 @@ Documentation themes for Long Horizon Observatory projects. The brand values (co
 Night modes, type, half-moon mark) are defined once in `tokens/`; each documentation tool gets a
 small adapter that maps those values onto its own theme variables.
 
+[`DESIGN.md`](DESIGN.md) is the design reference for all Long Horizon Observatory sites,
+documentation and instruments: both themes, status colors, plot series, field scales, the chart
+palette for basemaps, and type. It follows the [DESIGN.md format](https://github.com/google-labs-code/design.md)
+(version alpha) and is checked with `npx @google/design.md@0.5.0 lint DESIGN.md`.
+
 | Folder | Contents | Published as |
 | :--- | :--- | :--- |
 | `tokens/` | `lhzn-tokens.css`, Josefin Sans (WOFF2, SIL OFL 1.1), `favicon.svg` | copied into each adapter |
