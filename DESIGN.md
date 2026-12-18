@@ -20,7 +20,8 @@ colors:
     accent-line: "rgba(21, 51, 138, 0.45)"
     mark: "#b89300"
     button-ink: "#fdfbf6"
-    delayed: "#a35a00"
+    delayed: "#a02c84"
+    caution: "#a35a00"
     advisory: "#9e2418"
     pegged: "#347a4e"
     series-now: "#a37b00"
@@ -40,7 +41,8 @@ colors:
     accent-line: "rgba(222, 207, 3, 0.55)"
     mark: "#decf03"
     button-ink: "#111111"
-    delayed: "#f0b135"
+    delayed: "#ea6cb4"
+    caution: "#f0b135"
     advisory: "#d24a37"
     pegged: "#60a874"
     series-now: "#decf03"
@@ -244,15 +246,22 @@ disagree, fix this file.
 
 | State | Day | Night | Meaning |
 | :--- | :--- | :--- | :--- |
-| live | accent | accent | reporting now; a lit dot |
-| delayed | `#a35a00` | `#f0b135` | late, stale, missing, failed steps, stand-ins |
+| live | series-now | series-now | reporting now; a flat filled dot |
+| delayed | `#a02c84`, 6.2:1 | `#ea6cb4`, 6.6:1 | down, late, stale, missing, failed steps, stand-ins |
+| caution | `#a35a00` | `#f0b135` | a condition near a threshold: minor flood, hypoxia, flow far off normal, a resource near its ceiling |
 | advisory | `#9e2418`, 7.6:1 | `#d24a37` | NWS Small Craft Advisory and Gale Warning; hardware alerts |
 | pegged | `#347a4e`, 4.9:1 | `#60a874`, 6.6:1 | a CPU or GPU at 90% load or more |
-| offline | faint | faint | a hollow ring, "not answering" |
+| offline | dim | dim | a hollow ring, "not answering" or stopped |
 
-- Data problems are amber, never brick: soft amber for upstream gaps and stand-ins, full amber for
-  gaps of our own. Brick means weather danger or a hardware alert: a temperature over its
-  threshold, a machine down. A resource near its ceiling (power, memory) is amber, not brick.
+- Data problems are magenta (`delayed`), never brick or amber: soft magenta for upstream gaps and
+  stand-ins, full magenta for gaps of our own. `delayed` is a magenta with a tinge of plum, chosen
+  (2026-12-18) to stand apart from the gold for every reader: CIEDE2000 37 Day and 40 Night under
+  simulated deuteranopia, where the earlier amber `#a35a00` / `#f0b135` was 7 and 4. Against
+  brick it is 30 Day and 29 Night; against the violet second series, 19 and 22.
+- Amber is `caution`: something in the water or a machine near a threshold, not a fault in the
+  data.
+- Brick means weather danger or a hardware alert: a temperature over its threshold, a machine
+  down.
 - Status has no green: a healthy state carries no color. Two exceptions, both the same sage:
   - a processor at 90% load or more (pegged) is a machine doing its work, solid `pegged`;
   - a data-coverage board marks a complete day with the sage translucent (Night fill
@@ -373,6 +382,26 @@ color, with a 2 px accent bar on the left edge.
 - Lines 1.6 px for the main series, 1.2 px for others; markers at least 8 px; hit targets larger
   than the marks.
 
+### Map markers
+
+One grammar for every station mark on a map, a status table or a key. Shape carries the state;
+color confirms it; words name it.
+
+| State | Mark |
+| :--- | :--- |
+| reporting | filled dot in `series-now` |
+| partial (some sensors reporting) | dot half `series-now`, half the page color, ringed in `series-now` |
+| down (listed by its operator, not reporting) | filled dot in `delayed`, with "down since" in words |
+| stopped or not answering | hollow ring in `dim`, page color inside |
+| virtual (a computed point, not an instrument) | dashed ring in ink |
+| advisory | brick, on the zone, not the station |
+
+- Flat marks: a thin ring of the page color (1.5 px) to lift a dot off the basemap; no glow, halo
+  or pulse.
+- Kinds of station differ by shape, not color: buoys round, shore stations square, river gauges
+  triangles.
+- A map with more than two states carries a key, folded by default.
+
 ## Motion
 
 Opacity fades of about 150 ms. Under `prefers-reduced-motion`, no transitions beyond opacity.
@@ -404,6 +433,6 @@ Opacity fades of about 150 ms. Under `prefers-reduced-motion`, no transitions be
 - Do pair every color state with a word, a glyph or a shape (lit or hollow).
 - Do carry a chart's reading in its `aria-label` and hover readout.
 - Don't put yellow text on eggshell; use cobalt.
-- Don't use brick for data problems or green for healthy status (exceptions: pegged load, a
-  data-coverage board).
+- Don't use brick or amber for data problems, or green for healthy status (exceptions: pegged
+  load, a data-coverage board).
 - Don't recolor the wordmark or use brand colors as a data scale.
