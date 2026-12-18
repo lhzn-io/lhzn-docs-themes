@@ -58,6 +58,13 @@ colors:
       intertidal: "#cfdcbb"
       shore: "#7f8f9b"
       river: "#bed4e4"
+      boundary: "hsl(35, 14%, 72%)"
+      contour: "#1c2a48"
+      water-label: "#3f5f8a"
+      island-label: "#5c6470"
+      city-label: "#2f3640"
+      town-label: "#434b55"
+      village-label: "#5f6873"
       halo: "rgba(246, 241, 225, 0.85)"
     dark:
       land: "#0c0c0c"
@@ -65,6 +72,13 @@ colors:
       intertidal: "#232a20"
       shore: "#4d5662"
       river: "#24262a"
+      boundary: "hsl(0, 0%, 20%)"
+      contour: "#ffffff"
+      water-label: "#6f80a3"
+      island-label: "#767b82"
+      city-label: "#9a9fa6"
+      town-label: "#82878e"
+      village-label: "#6c7178"
       halo: "rgba(0, 0, 0, 0.75)"
   delta:
     light:
@@ -295,9 +309,25 @@ over them keep their contrast.
 | intertidal | `#cfdcbb` `rgb(207, 220, 187)` | `#232a20` | drying ground, chart datum to high water |
 | shore | `#7f8f9b` | `#4d5662` | shoreline stroke |
 | river | `#bed4e4` | `#24262a` | rivers and canals |
+| boundary | `hsl(35, 14%, 72%)` | `hsl(0, 0%, 20%)` | state and country lines, dashed, land only |
 | label halo | `rgba(246, 241, 225, 0.85)` | `rgba(0, 0, 0, 0.75)` | text halos |
 
+Labels and contours:
+
+| Name | Day | Night | Use |
+| :--- | :--- | :--- | :--- |
+| water label | `#3f5f8a` | `#6f80a3` | sounds, bays, harbors, rivers; italic |
+| island label | `#5c6470` | `#767b82` | islands; italic |
+| city label | `#2f3640` | `#9a9fa6` | cities |
+| town label | `#434b55` | `#82878e` | towns |
+| village label | `#5f6873` | `#6c7178` | villages |
+| contour | `#1c2a48` | `#ffffff` | depth contours: 200 m at 0.32 opacity and 0.8 px, others at 0.20 and 0.6 px |
+| contour depth | contour at 0.40 opacity | contour at 0.40 opacity | depths along the lines, from zoom 7 |
+| marine name | contour at 0.42 opacity | contour at 0.42 opacity | banks, canyons, basins; italic, no halo |
+
 - Night land and water are OpenFreeMap Dark's; Night has no depth tints.
+- Place labels inland of the coastal band draw at 0.75 opacity.
+- Contours and marine names sit above surface fields and below every data mark and pin.
 - Intertidal OKLab distances (×100): Day 8.7 from land and 7.0 from water (land to water 6.1);
   Night 12.2 and 5.7 (6.9). Check field scales that pass through sage, such as tempo, against it.
 
