@@ -22,7 +22,8 @@ colors:
     button-ink: "#fdfbf6"
     delayed: "#a35a00"
     advisory: "#9e2418"
-    series-now: "#b89300"
+    pegged: "#347a4e"
+    series-now: "#a37b00"
     series-measured: "#a37b00"
     series-second: "#8167bd"
     series-third: "#5c5f66"
@@ -41,6 +42,7 @@ colors:
     button-ink: "#111111"
     delayed: "#f0b135"
     advisory: "#d24a37"
+    pegged: "#60a874"
     series-now: "#decf03"
     series-measured: "#ad8d00"
     series-second: "#8a6fd0"
@@ -55,7 +57,7 @@ colors:
       water: "#d6e5f0"
       depth-50: "#e4eef6"
       depth-200: "#f6f9fc"
-      intertidal: "#cfdcbb"
+      intertidal: "#d9e2c3"
       shore: "#7f8f9b"
       river: "#bed4e4"
       boundary: "hsl(35, 14%, 72%)"
@@ -69,7 +71,7 @@ colors:
     dark:
       land: "#0c0c0c"
       water: "#1b1b1d"
-      intertidal: "#232a20"
+      intertidal: "#191c0f"
       shore: "#4d5662"
       river: "#24262a"
       boundary: "hsl(0, 0%, 20%)"
@@ -244,27 +246,29 @@ disagree, fix this file.
 | :--- | :--- | :--- | :--- |
 | live | accent | accent | reporting now; a lit dot |
 | delayed | `#a35a00` | `#f0b135` | late, stale, missing, failed steps, stand-ins |
-| advisory | `#9e2418`, 7.6:1 | `#d24a37` | NWS Small Craft Advisory and Gale Warning only |
+| advisory | `#9e2418`, 7.6:1 | `#d24a37` | NWS Small Craft Advisory and Gale Warning; hardware alerts |
+| pegged | `#347a4e`, 4.9:1 | `#60a874`, 6.6:1 | a CPU or GPU at 90% load or more |
 | offline | faint | faint | a hollow ring, "not answering" |
 
 - Data problems are amber, never brick: soft amber for upstream gaps and stand-ins, full amber for
-  gaps of our own. Brick means weather danger.
-- Status has no green: a healthy state carries no color. The one exception is a data-coverage
-  board, which marks a complete day with a translucent sage (Night fill
-  `rgba(96, 168, 116, 0.30)`, Day `rgba(52, 122, 78, 0.20)`).
+  gaps of our own. Brick means weather danger or a hardware alert: a temperature over its
+  threshold, a machine down. A resource near its ceiling (power, memory) is amber, not brick.
+- Status has no green: a healthy state carries no color. Two exceptions, both the same sage:
+  - a processor at 90% load or more (pegged) is a machine doing its work, solid `pegged`;
+  - a data-coverage board marks a complete day with the sage translucent (Night fill
+    `rgba(96, 168, 116, 0.30)`, Day `rgba(52, 122, 78, 0.20)`).
 
 ### Plot series
 
 | Series | Day | Night | Line |
 | :--- | :--- | :--- | :--- |
-| now (this year, live; longhorizon.blue) | `#b89300` | `#decf03` | 1.6 px, boldest |
+| now (this year, live; longhorizon.blue) | `#a37b00` | `#decf03` | 1.6 px, boldest |
 | measured (instruments, reading sites) | `#a37b00` | `#ad8d00` | 1.6 px, boldest |
 | second | `#8167bd` | `#8a6fd0` | 1.2 px |
 | third | `#5c5f66` | `#a9afb8` | 1.2 px |
 
 - Gold and violet pass a color-blind check in both themes (worst-case ΔE 24.2 Day, 26.8 Night).
-- The Day `now` gold is 2.7:1 on eggshell, below the 3:1 target for marks. It is always the
-  boldest line and is named in the legend and tooltip.
+- Day has one gold for every gold line, `#a37b00`, 3.6:1 on eggshell.
 - The brand yellow is too light for a line on eggshell and too bright for a measured line on
   `#111111`, which is why instruments use the deeper golds.
 
@@ -306,7 +310,7 @@ over them keep their contrast.
 | water | `#d6e5f0` `rgb(214, 229, 240)` | `#1b1b1d` | water to 50 m |
 | depth 50 | `#e4eef6` `rgb(228, 238, 246)` | none | water deeper than 50 m |
 | depth 200 | `#f6f9fc` `rgb(246, 249, 252)` | none | water deeper than 200 m |
-| intertidal | `#cfdcbb` `rgb(207, 220, 187)` | `#232a20` | drying ground, chart datum to high water |
+| intertidal | `#d9e2c3` `rgb(217, 226, 195)` | `#191c0f` | drying ground, chart datum to high water |
 | shore | `#7f8f9b` | `#4d5662` | shoreline stroke |
 | river | `#bed4e4` | `#24262a` | rivers and canals |
 | boundary | `hsl(35, 14%, 72%)` | `hsl(0, 0%, 20%)` | state and country lines, dashed, land only |
@@ -328,8 +332,10 @@ Labels and contours:
 - Night land and water are OpenFreeMap Dark's; Night has no depth tints.
 - Place labels inland of the coastal band draw at 0.75 opacity.
 - Contours and marine names sit above surface fields and below every data mark and pin.
-- Intertidal OKLab distances (×100): Day 8.7 from land and 7.0 from water (land to water 6.1);
-  Night 12.2 and 5.7 (6.9). Check field scales that pass through sage, such as tempo, against it.
+- Intertidal sits as far from land and water as they sit from each other, so no tint stands out.
+  OKLab distances (×100): Day 6.5 from land and 5.9 from water (land to water 6.1); Night 6.9
+  from land and 2.8 from water (6.9). Both at hue 120°. Check field scales that pass through
+  sage, such as tempo, against it.
 
 ## Typography
 
@@ -394,10 +400,10 @@ Opacity fades of about 150 ms. Under `prefers-reduced-motion`, no transitions be
 
 ## Do's and Don'ts
 
-- Do keep text at 4.5:1 or better and marks at 3:1 or better in both themes (the Day `now` gold
-  is the documented exception).
+- Do keep text at 4.5:1 or better and marks at 3:1 or better in both themes.
 - Do pair every color state with a word, a glyph or a shape (lit or hollow).
 - Do carry a chart's reading in its `aria-label` and hover readout.
 - Don't put yellow text on eggshell; use cobalt.
-- Don't use brick for data problems or green for healthy status.
+- Don't use brick for data problems or green for healthy status (exceptions: pegged load, a
+  data-coverage board).
 - Don't recolor the wordmark or use brand colors as a data scale.
